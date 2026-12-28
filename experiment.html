@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can we explain a route before we change it? · Nix Infrastructure Research</title>
+<meta name="description" content="A five-case proposal for comparing Nix modules and self.nix using synthetic service data.">
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<div class="wrap">
+<header>
+<a href="index.html" class="brand"><svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true"><path d="M6 7h11v22h13M17 7h13M17 18h13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="7" r="5"/><circle cx="30" cy="7" r="4"/><circle cx="30" cy="18" r="4"/><circle cx="30" cy="29" r="4"/></svg>Nix Infrastructure Research</a>
+<nav aria-label="Main"><a href="index.html">Overview</a>
+<a href="notes.html">Field notes</a>
+<a href="experiment.html" aria-current="page">Experiment</a>
+<a href="sources.html">Sources</a></nav>
+</header>
+<main id="main">
+<article><div class="kicker">02 / Experiment · 28 Dec 2026</div>
+<h1>Can we explain a route before we change it?</h1>
+<p class="lead">A reviewer sees an unexpected URL. Can they find the definitions behind it and predict what would change if they edited one field?</p>
+<aside><strong>Proposed · No results yet</strong><p>Start with ordinary Nix modules. Only try <a href="sources.html#language">self.nix</a> in an isolated checkout if the baseline leaves a specific question unanswered or hard to answer. The Paperless work can proceed independently.</p></aside>
+<section><h2>A small synthetic service</h2>
+<p>Use <code>docs.example.test</code>, a gateway at <code>192.0.2.1</code> and a backend at <code>192.0.2.10:18000</code>. The <a href="index.html#chooser">interactive example</a> illustrates expected changes. It does not run Nix.</p>
+<p>Give both implementations the same facts. Keep real inventory, network calls, credentials and deployment hooks outside the test. Ask a reviewer to work from the diagnostics before revealing the expected answers.</p></section>
+<section><h2>Five cases to compare</h2>
+<dl>
+<dt>01 · Valid service</dt><dd>Compare the DNS target, proxy destination, probe and dashboard URL. The two implementations must agree.</dd>
+<dt>02 · Invalid input</dt><dd>Remove the backend, then try port 65536. Each case should fail and identify the field responsible.</dd>
+<dt>03 · Conflicting access rules</dt><dd>Provide incompatible access declarations. Check that no public route is produced and record whether both definitions appear in the error.</dd>
+<dt>04 · Move the backend</dt><dd>Change the host address. The proxy destination and direct health check should change. DNS and the user-facing URL should stay stable.</dd>
+<dt>05 · Explain the URL</dt><dd>Ask the reviewer to locate each contributing definition, identify all consumers and explain how a conflict was resolved. Count the steps and any incorrect predictions.</dd>
+</dl></section>
+<section><h2>When to stop</h2><p>Record the exact source revisions, Nix version, commands, diagnostics, code added and reviewer steps. Reject an alternative that weakens access checks. Continue only if it solves a documented diagnostic problem more simply than the baseline.</p><p>Publish a negative result too. Any production adoption would need its own decision.</p><a href="sources.html">Explore the source material →</a></section>
+</article>
+</main>
+<footer>
+<span>Companion journals &nbsp; <a href="https://deepwatrcreatur.github.io/next-gen-code-forge/">Workspace-Native Forge</a> · <a href="https://deepwatrcreatur.github.io/agent-mesh-transport/">Agent Mesh Transport</a></span>
+<a href="https://github.com/deepwatrcreatur/nix-infrastructure-research">View on GitHub ↗</a>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#faf8f1;--ink:#182e30;--muted:#495f60;--rule:#ced4ca;--teal:#00685d;--rust:#9b431b;--wash:#e7eee5;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#122024;--ink:#f1f1e6;--muted:#b9c9c7;--rule:#405457;--teal:#8ddccb;--rust:#ffaf83;--wash:#203539}}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,sans-serif}
+a{color:var(--teal);text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:var(--rust)}
+:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+.wrap{width:min(1120px,90%);margin:auto}
+header,nav,footer,.controls{display:flex;align-items:center;gap:1.35rem;flex-wrap:wrap}
+header,footer{justify-content:space-between;padding:1.45rem 0;font-size:.9rem}
+header{border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:.65rem;font-weight:710;color:var(--ink);text-decoration:none}
+.brand svg{color:var(--teal);width:32px}
+nav a{text-decoration:none;color:var(--muted)}
+nav [aria-current]{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:7px}
+h1,h2,h3,blockquote{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.035em;font-weight:400;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.7rem,5vw,4.35rem);margin:.35em 0}
+h2{font-size:clamp(1.85rem,3vw,2.55rem);margin:.35em 0}
+h3{font-size:1.5rem;margin:.6em 0}
+p,ul,ol{margin:.8em 0 1.1em}
+li{margin:.55em 0}
+.kicker,dt{font:600 .75rem/1.45 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--rust)}
+.lead{font-size:1.16rem;color:var(--muted);line-height:1.55}
+.hero,.columns{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:4rem 0}
+.hero h1{font-size:clamp(3rem,5.6vw,4.7rem)}
+figure{margin:0;min-width:0}
+.diagram{background:#132f35;color:#edf7f2;border-radius:9px;padding:clamp(1rem,3vw,2rem);font: .87rem/1.55 var(--mono);box-shadow:0 8px 24px #0c342310}
+.diagram .kicker{color:#f6bd90}
+.diagram pre{margin:1.25rem 0;color:#a8ebd8;white-space:pre-wrap}
+.controls{gap:.5rem}
+button{background:transparent;color:inherit;border:1px solid #6b9194;padding:.5rem .68rem;font:inherit;cursor:pointer;border-radius:5px}
+button[aria-pressed=true]{background:#a8ebd8;color:#132f35;border-color:#a8ebd8}
+button:focus-visible{outline-color:#ffc898}
+.diagram ul{list-style:none;padding:0;margin:1rem 0 0}
+.diagram li{display:flex;gap:.7em;justify-content:space-between;border-top:1px solid #3d595f;padding:.55rem 0;margin:0;color:#bfd8d4}
+.diagram output{color:white;text-align:right;overflow-wrap:anywhere}
+.changed output,.changed output:before{color:#ffc398}
+.changed output:before{content:"↻ "}
+figcaption,small,.meta,footer{color:var(--muted);font-size:.87rem}
+figcaption{margin-top:.6rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2rem;margin:1rem 0 3rem}
+.grid section,article section,.rule,footer{border-top:1px solid var(--rule);padding-top:1.6rem}
+.grid p{color:var(--muted);font-size:1rem}
+.grid a{font-weight:600}
+article{max-width:760px;margin:4rem auto}
+article section{margin:2.45rem 0}
+article p,li{overflow-wrap:anywhere}
+code{font: .9em var(--mono);background:var(--wash);padding:.08em .25em;border-radius:3px}
+blockquote{border-left:3px solid var(--teal);font-size:1.55rem;padding:.4rem 1rem;margin:1em 0;background:var(--wash)}
+aside{background:var(--wash);padding:1.25rem 1.5rem;border-radius:6px}
+aside p:last-child{margin-bottom:0}
+dt{margin-top:1.5rem}
+dd{margin:.25rem 0}
+footer{margin-top:4rem;padding-bottom:2.5rem}
+.skip{position:absolute;left:-500vw}
+.skip:focus{left:1rem;top:1rem;background:var(--paper);padding:1rem}
+@media(max-width:880px){.hero,.columns,.grid{grid-template-columns:1fr;gap:1.6rem}.hero,article{margin:0;padding:2.5rem 0}.grid{gap:1rem}header,nav,footer{gap:1rem}nav{font-size:.84rem}footer{margin-top:1rem}.diagram{font-size:.8rem}}
+@media(max-width:420px){nav{gap:.75rem}.diagram li{display:grid;gap:.15rem}.diagram output{text-align:left}}

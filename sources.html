@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three posts that inspired this work · Nix Infrastructure Research</title>
+<meta name="description" content="Three original posts from HSVSphere, with dated excerpts, context and pinned links to RGBCube’s self.nix and ncc.">
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<div class="wrap">
+<header>
+<a href="index.html" class="brand"><svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true"><path d="M6 7h11v22h13M17 7h13M17 18h13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="7" r="5"/><circle cx="30" cy="7" r="4"/><circle cx="30" cy="18" r="4"/><circle cx="30" cy="29" r="4"/></svg>Nix Infrastructure Research</a>
+<nav aria-label="Main"><a href="index.html">Overview</a>
+<a href="notes.html">Field notes</a>
+<a href="experiment.html">Experiment</a>
+<a href="sources.html" aria-current="page">Sources</a></nav>
+</header>
+<main id="main">
+<article><div class="kicker">03 / Sources · 28 Dec 2026</div>
+<h1>Three posts that inspired this work</h1>
+<p>Credit goes to <a href="https://x.com/HSVSphere">HSVSphere on X</a> and the <a href="https://github.com/RGBCube">RGBCube projects on GitHub</a>. The short excerpts below are from the posts. The summaries and design choices are ours. Dates are UTC. Source links and repository snapshots checked 28 December 2026.</p>
+<section id="scope"><h2>24 December 2026 · Choosing an update scope</h2>
+<p><a href="https://x.com/HSVSphere/status/2136200970853888146">Original post 2136200970853888146</a></p>
+<blockquote>I now declare SOURCE's in the DNS trie</blockquote>
+<p>The author described replacing flake inputs with a namespace of sources. The attached terminal demonstration selected the NixOS subtree with <code>nix run .#org.nixos.upgrade</code>. Our experiment kept the selection idea and used ordinary flake inputs grouped by operational risk.</p>
+</section>
+<section id="object"><h2>26 December 2026 · The system as an object</h2>
+<p><a href="https://x.com/HSVSphere/status/2136837907067404445">Original post 2136837907067404445</a></p>
+<blockquote>The config is literally an OS</blockquote>
+<p>The post treats a DNS hierarchy as a Self object tree, changes as slot updates and each live machine as one view of a larger system. We tried a narrower version with typed endpoint facts and explicit consumers. Our pilot does not implement Self delegation.</p>
+</section>
+<section id="language"><h2>28 December 2026 · A public language experiment</h2>
+<p><a href="https://x.com/HSVSphere/status/2137619970263498903">Original post 2137619970263498903</a> and its <a href="https://x.com/HSVSphere/status/2137606822697800169">quoted preview</a>.</p>
+<blockquote>Currently it's a static layer</blockquote>
+<p>The author proposed a unified way to compose packages, libraries and configuration, with contracts on objects. The post distinguishes the static experiment from the future goal of a live Self VM. We treat the broader replacement claims as hypotheses to test.</p>
+</section>
+<section id="code"><h2>Read the code</h2>
+<ul><li><a href="https://github.com/RGBCube/ncc">RGBCube/ncc</a> · <a href="https://github.com/RGBCube/ncc/tree/70dc2cdb5a9761f05e222c2d9e979807da955945">configuration snapshot</a>.   Context for the author's configuration work. This snapshot predates   the posts and does not establish what ran in the screenshot.</li><li><a href="https://github.com/RGBCube/self.nix">RGBCube/self.nix</a> · <a href="https://github.com/RGBCube/self.nix/blob/eae86c152bb37b0d2c87fc116bdd859568416128/demo.nix">demo</a>   · <a href="https://github.com/RGBCube/self.nix/blob/eae86c152bb37b0d2c87fc116bdd859568416128/tests.nix">tests</a>.   Look at the ambiguous greeting and the explicit choice of parent.</li><li><a href="https://handbook.selflanguage.org/2024.1/langref.html">Self language handbook</a>   for the meaning of slots, parents and message lookup.</li></ul>
+<p>These excerpts preserve the ideas we used. The linked posts give the full context. Repository links above include the revisions we examined.</p></section>
+</article>
+</main>
+<footer>
+<span>Companion journals &nbsp; <a href="https://deepwatrcreatur.github.io/next-gen-code-forge/">Workspace-Native Forge</a> · <a href="https://deepwatrcreatur.github.io/agent-mesh-transport/">Agent Mesh Transport</a></span>
+<a href="https://github.com/deepwatrcreatur/nix-infrastructure-research">View on GitHub ↗</a>
+</footer>
+</div>
+</body>
+</html>

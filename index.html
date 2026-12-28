@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One declaration, several machines · Nix Infrastructure Research</title>
+<meta name="description" content="A field journal on scoped Nix updates, shared service declarations and the limits of configuration models.">
+<link rel="stylesheet" href="styles.css">
+<script src="example.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<div class="wrap">
+<header>
+<a href="index.html" class="brand"><svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true"><path d="M6 7h11v22h13M17 7h13M17 18h13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="7" r="5"/><circle cx="30" cy="7" r="4"/><circle cx="30" cy="18" r="4"/><circle cx="30" cy="29" r="4"/></svg>Nix Infrastructure Research</a>
+<nav aria-label="Main"><a href="index.html" aria-current="page">Overview</a>
+<a href="notes.html">Field notes</a>
+<a href="experiment.html">Experiment</a>
+<a href="sources.html">Sources</a></nav>
+</header>
+<main id="main">
+
+<div class="hero">
+<div>
+<div class="kicker">The Declarative Infrastructure Experiment</div>
+<h1>One declaration, several machines.</h1>
+<p class="lead">When a web app moves, which settings should change? We’re testing how a small set of shared facts can keep a NixOS fleet consistent while leaving access decisions explicit.</p>
+<a href="notes.html#paperless">Read the Paperless field report →</a>
+</div>
+<figure>
+<div class="diagram">
+<div class="kicker">01 / A service on a test network</div>
+<pre id="input">label = "docs";
+backend = "192.0.2.10";
+port = 18000;</pre>
+<div id="chooser" hidden><div class="controls" role="group" aria-label="Change one service fact">
+<button aria-pressed="true">Baseline</button>
+<button aria-pressed="false">Move host</button>
+<button aria-pressed="false">Rename</button>
+</div></div>
+<ul aria-live="polite" aria-atomic="true">
+<li>DNS alias<output>docs → gateway</output></li>
+<li>Proxy upstream<output>192.0.2.10:18000</output></li>
+<li>HTTPS probe<output>https://docs.example.test</output></li>
+<li>Dashboard link<output>https://docs.example.test</output></li>
+<li>Backend ping<output>192.0.2.10</output></li>
+</ul>
+</div>
+<figcaption>Illustrative data only. <span id="explain">The gateway keeps its address when the backend moves.</span></figcaption>
+</figure>
+</div>
+<div class="grid">
+<section><div class="kicker">01 / Field notes</div><h2>What shipped?</h2><p>We grouped updates by risk and tested whether the same endpoint facts could serve four machines. The two changes are at different stages.</p><a href="notes.html">Read the record →</a></section>
+<section><div class="kicker">02 / Experiment</div><h2>What can we explain?</h2><p>Can a reviewer trace a route to its definitions? A proposed comparison between Nix modules and self.nix starts with five concrete cases.</p><a href="experiment.html">Inspect the test plan →</a></section>
+<section><div class="kicker">03 / Sources</div><h2>Where did it start?</h2><p>Three posts from HSVSphere connect selective upgrades, the Self object model and a new experiment in Nix. Follow the original examples.</p><a href="sources.html">See the source trail →</a></section>
+</div>
+<aside><strong>What stays separate</strong><p>A DNS name does not authorize a firewall rule. Editing a backend address does not move a database. The live gateway owner can change without a Git commit. Each distinction matters when an agent proposes a change.</p></aside>
+
+</main>
+<footer>
+<span>Companion journals &nbsp; <a href="https://deepwatrcreatur.github.io/next-gen-code-forge/">Workspace-Native Forge</a> · <a href="https://deepwatrcreatur.github.io/agent-mesh-transport/">Agent Mesh Transport</a></span>
+<a href="https://github.com/deepwatrcreatur/nix-infrastructure-research">View on GitHub ↗</a>
+</footer>
+</div>
+</body>
+</html>

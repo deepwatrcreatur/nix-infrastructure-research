@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What we changed, and why · Nix Infrastructure Research</title>
+<meta name="description" content="What merged, what the Paperless comparison demonstrated, and what still needs testing.">
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<div class="wrap">
+<header>
+<a href="index.html" class="brand"><svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true"><path d="M6 7h11v22h13M17 7h13M17 18h13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="7" r="5"/><circle cx="30" cy="7" r="4"/><circle cx="30" cy="18" r="4"/><circle cx="30" cy="29" r="4"/></svg>Nix Infrastructure Research</a>
+<nav aria-label="Main"><a href="index.html">Overview</a>
+<a href="notes.html" aria-current="page">Field notes</a>
+<a href="experiment.html">Experiment</a>
+<a href="sources.html">Sources</a></nav>
+</header>
+<main id="main">
+<article><div class="kicker">01 / Field notes · 28 Dec 2026</div>
+<h1>What we changed, and why</h1>
+<p class="lead">The starting question was how to update a few dependencies. The harder question turned out to be which parts of a system should change together.</p>
+<p class="meta">Evidence as of 28 December 2026 · Follow the linked pull requests for current status.</p>
+<section id="updates">
+<div class="kicker">24 Dec 2026 · Merged</div>
+<h2>Update a group without moving the router</h2>
+<p>HSVSphere’s <a href="sources.html#scope">subtree updater</a> lets someone select sources by namespace. In our fleet, a terminal utility and the router can have the same maintainer. Updating them together would make the change harder to review. We chose a narrower rule. Put dependencies together when they can safely share an update and review cycle.</p>
+<p>Our first group covers coding agents and developer tools. In the clan repository, <code>nix run .#update-agents -- --dry-run</code> previews the selection. The command wraps native flake updates and preserves <code>flake.lock</code> and shared inputs.</p>
+<p>We also found a trap. Excluding an input from a local shortcut cannot protect it from a separate weekly updater. A follow-up audit removed six obsolete pins and documented the reasons for keeping five.</p>
+<p><a href="https://github.com/deepwatrcreatur/nix-clan-homelab/pull/290">Update group · #290</a> · <a href="https://github.com/deepwatrcreatur/nix-clan-homelab/pull/291">Pin audit · #291</a> · <a href="https://github.com/deepwatrcreatur/nix-clan-homelab/blob/c65f61d6c9f1d9a567b8fc6acff2d09a3e226ac5/docs/discussions/03-flake-input-update-groups.md">Design discussion</a></p>
+</section>
+<section id="paperless">
+<div class="kicker">26 Dec 2026 · Pilot in review</div>
+<h2>One endpoint, four systems</h2>
+<p>Paperless had the same service name scattered through DNS, monitoring, a dashboard and a reverse proxy. We adapted <a href="sources.html#object">the idea of machines as views of one system</a> to a small Nix module. It declares a label, a reference to a backend machine and a host port.</p>
+<dl>
+<dt>Two gateway machines</dt><dd>Each derives the LAN alias and reverse proxy destination. The alias follows the gateway, while the proxy needs the application host.</dd>
+<dt>One application machine</dt><dd>The service gets its external URL and the host proxy gets its listener port. Container placement and storage remain separate.</dd>
+<dt>One monitoring machine</dt><dd>Gatus probes the HTTPS endpoint. Homepage links to that URL and independently pings the backend address.</dd>
+</dl>
+<aside><strong>Result · 4 of 4 system paths matched</strong><p>We compared each NixOS <code>system.build.toplevel.outPath</code> before and after the refactor against base <code>55dccc0</code>. All four paths were identical. The checks also covered malformed labels, unknown hosts, invalid ports and the rendered outputs.</p></aside>
+<p>That is evidence of an unchanged build for these inputs. It does not demonstrate runtime availability, a successful deployment or a safe database move. Public DNS, firewall access and identity callbacks still require their own decisions.</p>
+<p><a href="https://github.com/deepwatrcreatur/nix-clan-homelab/pull/296">Review the pilot · #296</a> · <a href="https://github.com/deepwatrcreatur/nix-clan-homelab/blob/2e2683df4a7daf5603c7e58e234d466aaa06dba4/modules/web-services-check.nix">Read the assertions</a></p>
+</section>
+<section id="next">
+<div class="kicker">28 Dec 2026 · Open question</div>
+<h2>Can the model explain itself?</h2>
+<p>A shared value removes repetition. A reviewer still needs to know which definition supplied it, what consumes it and whether two policies disagree. The next step is a read-only comparison using synthetic data.</p>
+<a href="experiment.html">Read the experiment design →</a>
+</section>
+</article>
+</main>
+<footer>
+<span>Companion journals &nbsp; <a href="https://deepwatrcreatur.github.io/next-gen-code-forge/">Workspace-Native Forge</a> · <a href="https://deepwatrcreatur.github.io/agent-mesh-transport/">Agent Mesh Transport</a></span>
+<a href="https://github.com/deepwatrcreatur/nix-infrastructure-research">View on GitHub ↗</a>
+</footer>
+</div>
+</body>
+</html>
