@@ -19,10 +19,10 @@
 <a href="sources.html">Sources</a></nav>
 </header>
 <main id="main">
-<article><div class="kicker">01 / Field notes · 28 Dec 2026</div>
+<article><div class="kicker">01 / Field notes · 29 Dec 2026</div>
 <h1>What we changed, and why</h1>
 <p class="lead">The starting question was how to update a few dependencies. The harder question turned out to be which parts of a system should change together.</p>
-<p class="meta">Evidence as of 28 December 2026 · Follow the linked pull requests for current status.</p>
+<p class="meta">Entries dated individually · Follow the linked pull requests for current status.</p>
 <section id="updates">
 <div class="kicker">24 Dec 2026 · Merged</div>
 <h2>Update a group without moving the router</h2>
@@ -49,6 +49,25 @@
 <h2>Can the model explain itself?</h2>
 <p>A shared value removes repetition. A reviewer still needs to know which definition supplied it, what consumes it and whether two policies disagree. The next step is a read-only comparison using synthetic data.</p>
 <a href="experiment.html">Read the experiment design →</a>
+</section>
+<section id="route-diagnostics">
+<div class="kicker">29 Dec 2026 · Partial results</div>
+<h2>Which definition broke the route?</h2>
+<p class="lead">Keep standard Nix modules for this use case. Both approaches computed the same proxy targets. When two files disagreed about access, the module diagnostic identified both files and both values.</p>
+<p>Following <a href="sources.html#contracts">HSVSphere’s thread</a>, we compared <a href="https://github.com/RGBCube/self.nix/tree/0e84295a6df87c7b30400c9437427780b53f6ccd">self.nix at 0e84295</a> with the nixpkgs module evaluator. We used synthetic inputs and forced the affected value in restricted evaluation with Nix 2.34.9. Claude also reported 435 passing upstream assertions. Those exercise the upstream library separately from this comparison.</p>
+<dl>
+<dt>01 and 04 · Valid service and backend move</dt>
+<dd>Both produced <code>http://192.0.2.10:18000</code> and then <code>http://192.0.2.20:18000</code>. We checked only the proxy target. The rest of the DNS, probe and dashboard comparison remains open.</dd>
+<dt>02 · Port outside the range</dt>
+<dd>Both named the port and rejected 65536 once the bounds were explicit. An unconstrained self.nix integer accepted it. The test ranges differed at zero. The module used <code>types.port</code> (0–65535) and the bounded self.nix fixture used 1–65535. This only establishes agreement at the upper boundary.</dd>
+<dt>02 · Missing backend</dt>
+<dd>The module named <code>docs.backend</code> and said it had no value. The self.nix error pointed to the proxy expression and reported “cannot coerce a set to a string”. We had to infer which input was missing.</dd>
+<dt>03 · Conflicting access rules</dt>
+<dd>Both refused to resolve the access value. The module named <code>a.nix</code> and <code>b.nix</code> alongside <code>public</code> and <code>internal</code>. The self.nix message identified <code>.test.docs.access</code> and two anonymous definitions. The inputs were file-backed for modules and anonymous for self.nix. This comparison cannot establish that self.nix lacks source tracking. We did not test actual publication.</dd>
+<dt>05 · Human review pending</dt>
+<dd>We inspected diagnostics. No independent reviewer has traced the URL or counted the steps needed to identify every consumer.</dd>
+</dl>
+<aside><strong>Decision for this pilot</strong><p>The alternative has yet to demonstrate a diagnostic advantage under the <a href="experiment.html">original stopping rule</a>. Two ideas merit a small trial in ordinary Nix. Keep checks close to the declarations they cover, and use <code>definitionsWithLocations</code> to explain an option. It returned both source files and values in the conflict case. A read-only tool should show locations first and avoid printing sensitive values.</p></aside>
 </section>
 </article>
 </main>

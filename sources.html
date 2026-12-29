@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Three posts that inspired this work · Nix Infrastructure Research</title>
-<meta name="description" content="Three original posts from HSVSphere, with dated excerpts, context and pinned links to RGBCube’s self.nix and ncc.">
+<title>The posts behind the experiments · Nix Infrastructure Research</title>
+<meta name="description" content="Original posts from HSVSphere, with dated excerpts, context and pinned links to RGBCube’s self.nix and ncc.">
 <link rel="stylesheet" href="styles.css">
 
 </head>
@@ -19,9 +19,9 @@
 <a href="sources.html" aria-current="page">Sources</a></nav>
 </header>
 <main id="main">
-<article><div class="kicker">03 / Sources · 28 Dec 2026</div>
-<h1>Three posts that inspired this work</h1>
-<p>Credit goes to <a href="https://x.com/HSVSphere">HSVSphere on X</a> and the <a href="https://github.com/RGBCube">RGBCube projects on GitHub</a>. The short excerpts below are from the posts. The summaries and design choices are ours. Dates are UTC. Source links and repository snapshots checked 28 December 2026.</p>
+<article><div class="kicker">03 / Sources · 29 Dec 2026</div>
+<h1>The posts behind the experiments</h1>
+<p>Credit goes to <a href="https://x.com/HSVSphere">HSVSphere on X</a> and the <a href="https://github.com/RGBCube">RGBCube projects on GitHub</a>. The short excerpts below are from the posts. The summaries and design choices are ours. Dates are UTC. Each entry records the material available on its date.</p>
 <section id="scope"><h2>24 December 2026 · Choosing an update scope</h2>
 <p><a href="https://x.com/HSVSphere/status/2136200970853888146">Original post 2136200970853888146</a></p>
 <blockquote>I now declare SOURCE's in the DNS trie</blockquote>
@@ -36,6 +36,22 @@
 <p><a href="https://x.com/HSVSphere/status/2137619970263498903">Original post 2137619970263498903</a> and its <a href="https://x.com/HSVSphere/status/2137606822697800169">quoted preview</a>.</p>
 <blockquote>Currently it's a static layer</blockquote>
 <p>The author proposed a unified way to compose packages, libraries and configuration, with contracts on objects. The post distinguishes the static experiment from the future goal of a live Self VM. We treat the broader replacement claims as hypotheses to test.</p>
+</section>
+<section id="contracts">
+<h2>29 December 2026 · Constraints, laws and tests</h2>
+<p>In a five-post thread, <a href="https://x.com/HSVSphere">@HSVSphere</a> described combining Self-style objects with CUE-inspired value constraints and typeclasses. A constraint can narrow an integer to a range. A law describes a property that implementations of a shared operation should satisfy.</p>
+<blockquote>Real Functors, in my Nix?!</blockquote>
+<p class="meta">HSVSphere, third post · 15:20 UTC</p>
+<p>The author also described a design still in motion. Tests were grouped on higher-level objects. Attaching them to individual slots was a possible next step. The <a href="https://github.com/RGBCube/self.nix/blob/0e84295a6df87c7b30400c9437427780b53f6ccd/tests.nix">test entry point at revision 0e84295</a> runs the suite through the object model.</p>
+<p>Thread in order, 15:19–15:40 UTC</p>
+<ol>
+<li><a href="https://x.com/HSVSphere/status/2137931427979178017">2137931427979178017 · Opening proposal</a></li>
+<li><a href="https://x.com/HSVSphere/status/2137931492823339487">2137931492823339487 · Simpler example</a></li>
+<li><a href="https://x.com/HSVSphere/status/2137931728522010715">2137931728522010715 · Functors</a></li>
+<li><a href="https://x.com/HSVSphere/status/2137931919870632320">2137931919870632320 · Plans for additional tests</a></li>
+<li><a href="https://x.com/HSVSphere/status/2137936825217843354">2137936825217843354 · Published revision and test placement</a></li>
+</ol>
+<p>Our question was narrower. When a route fails to evaluate, can the operator identify the offending declaration? <a href="notes.html#route-diagnostics">Read the partial results →</a></p>
 </section>
 <section id="code"><h2>Read the code</h2>
 <ul><li><a href="https://github.com/RGBCube/ncc">RGBCube/ncc</a> · <a href="https://github.com/RGBCube/ncc/tree/70dc2cdb5a9761f05e222c2d9e979807da955945">configuration snapshot</a>.   Context for the author's configuration work. This snapshot predates   the posts and does not establish what ran in the screenshot.</li><li><a href="https://github.com/RGBCube/self.nix">RGBCube/self.nix</a> · <a href="https://github.com/RGBCube/self.nix/blob/eae86c152bb37b0d2c87fc116bdd859568416128/demo.nix">demo</a>   · <a href="https://github.com/RGBCube/self.nix/blob/eae86c152bb37b0d2c87fc116bdd859568416128/tests.nix">tests</a>.   Look at the ambiguous greeting and the explicit choice of parent.</li><li><a href="https://handbook.selflanguage.org/2024.1/langref.html">Self language handbook</a>   for the meaning of slots, parents and message lookup.</li></ul>
